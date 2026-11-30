@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fafaf9" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <title>Gut Feeling · 30 Plants a Week</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22v-9'/%3E%3Cpath d='M12 13c0-3.5-2.5-6-6.5-6 0 3.8 2.5 6 6.5 6z'/%3E%3Cpath d='M12 11c0-3.2 2.3-5.8 6.5-5.8 0 3.6-2.5 5.8-6.5 5.8z'/%3E%3C/svg%3E" />
+  <script>(function(){var t;try{t=localStorage.getItem("plant30_theme")}catch(e){}if(!t){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0c0e0d":"#fafaf9")})();</script>
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --surface-muted: #f4f4f2;
+      --border: #e7e5e4;
+      --border-strong: #d6d3d1;
+      --text: #1c1917;
+      --text-muted: #78716c;
+      --primary: #16a34a;
+      --primary-hover: #15803d;
+      --primary-fg: #ffffff;
+      --primary-soft: #f0fdf4;
+      --primary-border: #bbf7d0;
+      --danger: #e11d48;
+      --danger-soft: #ffe4e6;
+      --warn: #d97706;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0c0e0d;
+      --surface: #141716;
+      --surface-muted: #1b1f1d;
+      --border: #262b29;
+      --border-strong: #353b38;
+      --text: #f2f4f3;
+      --text-muted: #8f9895;
+      --primary: #4ade80;
+      --primary-hover: #86efac;
+      --primary-fg: #052e16;
+      --primary-soft: #11231a;
+      --primary-border: #1e4a31;
+      --danger: #fb7185;
+      --danger-soft: #3a1620;
+      --warn: #fbbf24;
+      --shadow-sm: none;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      padding-bottom: 96px;
+      overflow-x: hidden;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container { max-width: 780px; margin: 0 auto; padding: 16px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      margin-bottom: 14px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card-title { font-size: 1rem; font-weight: 650; letter-spacing: -0.01em; margin: 0; }
+    .card-subtitle { font-size: 0.8125rem; color: var(--text-muted); margin: 2px 0 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn:hover { background: var(--surface-muted); border-color: var(--border-strong); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn:focus-visible, select:focus-visible, input:focus-visible, .icon-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--text-muted); padding: 6px 8px; }
+    .btn-ghost:hover { background: var(--surface-muted); color: var(--text); }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      display: grid; place-items: center;
+    }
+    .brand-mark svg { width: 22px; height: 22px; }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; margin: 0; white-space: nowrap; }
+    .brand p { font-size: 0.78rem; color: var(--text-muted); margin: 0; white-space: nowrap; }
+
+    .topbar-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .icon-btn {
+      width: 36px; height: 36px;
+      display: inline-grid; place-items: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .icon-btn:hover { background: var(--surface-muted); color: var(--text); border-color: var(--border); }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .topbar-sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+
+    .icon-sun { display: none; }
+    :root[data-theme="dark"] .icon-sun { display: block; }
+    :root[data-theme="dark"] .icon-moon { display: none; }
+
+    @media (max-width: 480px) { .brand p { display: none; } }
+
+    /* Week Selector Strip */
+    .week-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .week-info { text-align: center; flex: 1; min-width: 0; }
+    .icon-btn.bordered { border-color: var(--border); background: var(--surface); color: var(--text); flex-shrink: 0; }
+    .icon-btn.bordered:hover { background: var(--surface-muted); border-color: var(--border-strong); }
+    .badge-today { background: transparent; color: var(--text-muted); border-color: var(--border); cursor: pointer; font-family: inherit; }
+    .badge-today:hover { background: var(--surface-muted); color: var(--text); }
+    .week-label {
+      font-weight: 650; font-size: 0.92rem;
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap; justify-content: center; white-space: nowrap;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 650;
+      border: 1px solid transparent;
+    }
+    .badge-emerald { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .badge-violet { background: var(--surface-muted); color: var(--text-muted); border-color: var(--border); }
+    .week-dates { font-size: 0.76rem; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; margin-top: 1px; }
+
+    /* Hero Progress Card */
+    .hero-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .hero-count { display: flex; align-items: baseline; gap: 6px; }
+    .hero-number {
+      font-size: 2.35rem; font-weight: 800; letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .hero-target { font-size: 1rem; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+    .progress-track {
+      position: relative; height: 10px; border-radius: 999px;
+      background: var(--surface-muted);
+      overflow: hidden; margin: 12px 0 8px;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .progress-meta {
+      display: flex; justify-content: space-between;
+      font-size: 0.78rem; color: var(--text-muted); font-variant-numeric: tabular-nums;
+    }
+
+    /* Goal Celebration Banner */
+    .celebration-banner {
+      display: none; margin-top: 14px; padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .celebration-banner.active { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .celebration-title { font-weight: 700; font-size: 0.9rem; color: var(--primary); }
+    .celebration-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    @keyframes popIn {
+      0% { transform: scale(0.97); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Confetti Layer */
+    .confetti-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 999; }
+    .confetti-piece {
+      position: absolute; top: -14px; width: 10px; height: 14px; border-radius: 2px;
+      animation: confettiFall var(--dur, 1.9s) cubic-bezier(0.25, 0.8, 0.4, 1) forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--drift, 0px), 105vh, 0) rotate(var(--spin, 540deg)); opacity: 0; }
+    }
+
+    /* Category Breakdown */
+    .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 8px; }
+    .cat-item {
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 10px 12px; background: var(--surface); color: var(--text);
+      cursor: pointer; transition: all 0.14s ease; text-align: left; font-family: inherit;
+    }
+    .cat-item:hover { border-color: var(--border-strong); background: var(--surface-muted); }
+    .cat-item.selected { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .cat-top {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.82rem; font-weight: 650; margin-bottom: 6px;
+    }
+    .cat-name-wrap { display: flex; align-items: center; gap: 7px; }
+    .dot { width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0; }
+    .cat-bar { height: 5px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
+    .cat-item:hover .cat-bar { background: var(--border); }
+    .cat-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    /* Input & Dropdown Controls */
+    .log-controls { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    @media (max-width: 540px) { .log-controls { grid-template-columns: 1fr; } }
+
+    select, input[type="text"], input[type="search"] {
+      width: 100%; height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text);
+      font-size: 0.875rem; padding: 0 11px; font-family: inherit;
+    }
+    input::placeholder { color: var(--text-muted); }
+
+    .custom-panel {
+      display: none; margin-top: 10px; padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      border: 1px dashed var(--border-strong);
+    }
+    .custom-panel.open { display: block; }
+    .custom-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
+    @media (max-width: 600px) { .custom-grid { grid-template-columns: 1fr; } }
+
+    .feedback-msg { margin-top: 8px; font-size: 0.8rem; min-height: 18px; color: var(--primary); font-weight: 600; }
+    .feedback-msg.warn { color: var(--warn); }
+
+    /* Logged Plants Chips */
+    .plants-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .search-box { max-width: 240px; height: 34px !important; font-size: 0.8rem !important; }
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; min-height: 44px; }
+    .plant-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 10px; border-radius: 999px;
+      font-size: 0.8125rem; font-weight: 600;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+    .plant-chip button {
+      border: none; background: transparent; color: var(--text-muted);
+      cursor: pointer; font-size: 0.9rem; line-height: 1; padding: 0 2px; border-radius: 4px;
+    }
+    .plant-chip button:hover { color: var(--danger); background: var(--danger-soft); }
+    .empty-state { color: var(--text-muted); font-size: 0.84rem; padding: 12px 0; }
+
+    /* Trend Chart */
+    .chart-wrap { width: 100%; overflow-x: auto; }
+    svg.trend-chart { width: 100%; min-width: 440px; height: 210px; display: block; }
+    .ch-axis { stroke: var(--border-strong); stroke-width: 1; }
+    .ch-goal { stroke: var(--primary); stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .ch-tick { fill: var(--text-muted); font-size: 11px; }
+    .ch-tick-goal { fill: var(--primary); font-size: 11px; font-weight: 700; }
+    .ch-bar { fill: var(--border-strong); }
+    .ch-bar-met { fill: var(--primary); }
+    .ch-val { fill: var(--text); font-size: 11px; font-weight: 700; }
+    .ch-lbl { fill: var(--text-muted); font-size: 11px; font-weight: 500; }
+    .ch-lbl-sel { fill: var(--text); font-size: 11px; font-weight: 800; }
+    .ch-sel { fill: none; stroke: var(--text); stroke-width: 1.5; }
+
+    .chart-legend {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; flex-wrap: wrap;
+    }
+    .chart-legend .dot { display: inline-block; margin-right: 5px; }
+
+
+    /* Floating action button + bottom sheet */
+    .fab {
+      position: fixed;
+      right: max(20px, env(safe-area-inset-right));
+      bottom: max(20px, env(safe-area-inset-bottom));
+      width: 56px; height: 56px; border-radius: 50%;
+      border: none; cursor: pointer;
+      display: grid; place-items: center;
+      background: var(--primary); color: var(--primary-fg);
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35), 0 2px 6px rgba(0, 0, 0, 0.12);
+      z-index: 800;
+      transition: transform 0.18s ease, opacity 0.18s ease, background 0.14s ease;
+    }
+    .fab:hover { background: var(--primary-hover); transform: scale(1.05); }
+    .fab:active { transform: scale(0.95); }
+    .fab:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    .fab svg { width: 26px; height: 26px; }
+    body.sheet-open .fab { opacity: 0; pointer-events: none; transform: scale(0.8); }
+
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 900;
+      background: rgba(0, 0, 0, 0.45);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 910;
+      max-width: 560px; margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border); border-bottom: none;
+      border-radius: 20px 20px 0 0;
+      padding: 10px 18px calc(20px + env(safe-area-inset-bottom));
+      transform: translateY(105%);
+      visibility: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12);
+    }
+    body.sheet-open .sheet-backdrop { opacity: 1; pointer-events: auto; }
+    body.sheet-open .sheet { transform: translateY(0); visibility: visible; }
+    .sheet-handle { width: 38px; height: 4px; border-radius: 999px; background: var(--border-strong); margin: 0 auto 12px; }
+    .sheet .card-header { align-items: center; }
+    .sheet .custom-panel { margin-top: 10px; }
+
+
+    /* Plant picker (custom dropdown with search, cancel, edit, delete) */
+    [hidden] { display: none !important; }
+    .sheet { max-height: 92vh; overflow-y: auto; }
+    .picker-trigger {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; height: 40px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--text-muted); font-size: 0.875rem; padding: 0 11px;
+      font-family: inherit; cursor: pointer; text-align: left;
+    }
+    .picker-trigger.has-value { color: var(--text); font-weight: 600; }
+    .picker-trigger svg { width: 16px; height: 16px; flex-shrink: 0; transition: transform 0.15s ease; }
+    .picker-trigger.open svg { transform: rotate(180deg); }
+    .picker-panel {
+      margin-top: 8px; border: 1px solid var(--border);
+      border-radius: var(--radius-md); background: var(--surface); overflow: hidden;
+    }
+    .picker-head { display: flex; gap: 6px; align-items: center; padding: 8px; border-bottom: 1px solid var(--border); }
+    .picker-head input { height: 36px; font-size: 0.82rem; }
+    .picker-add {
+      display: flex; width: 100%; align-items: center; gap: 8px;
+      padding: 12px; border: none; border-bottom: 1px solid var(--border);
+      background: var(--primary-soft); color: var(--primary);
+      font-weight: 650; font-size: 0.85rem; cursor: pointer; font-family: inherit; text-align: left;
+    }
+    .picker-list { max-height: min(38vh, 320px); overflow-y: auto; overscroll-behavior: contain; }
+    .picker-group {
+      position: sticky; top: 0; z-index: 1;
+      display: flex; align-items: center; gap: 7px; padding: 6px 12px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--text-muted); background: var(--surface-muted);
+    }
+    .picker-row { display: flex; align-items: center; gap: 2px; padding-right: 6px; border-bottom: 1px solid var(--border); }
+    .picker-row:last-child { border-bottom: none; }
+    .picker-pick {
+      flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      min-height: 42px; padding: 0 12px; border: none; background: transparent;
+      color: var(--text); font-size: 0.875rem; font-family: inherit; cursor: pointer; text-align: left;
+    }
+    .picker-pick:hover { background: var(--surface-muted); }
+    .picker-row.is-logged .picker-pick { color: var(--text-muted); cursor: default; }
+    .picker-row.is-logged .picker-pick:hover { background: transparent; }
+    .picker-logged { font-size: 0.72rem; color: var(--primary); font-weight: 650; }
+    .picker-empty { padding: 16px 12px; font-size: 0.84rem; color: var(--text-muted); }
+    .picker-foot { padding: 6px 8px; border-top: 1px solid var(--border); }
+    .icon-btn.sm { width: 32px; height: 32px; }
+    .icon-btn.sm svg { width: 16px; height: 16px; }
+    .icon-btn.danger:hover { color: var(--danger); background: var(--danger-soft); border-color: transparent; }
+    .custom-title { font-size: 0.85rem; font-weight: 650; margin-bottom: 8px; }
+    .custom-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+
+    .toast {
+      position: fixed; bottom: 18px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text); color: var(--bg);
+      font-size: 0.82rem; font-weight: 600;
+      padding: 9px 16px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 1000;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-9"/><path d="M12 13c0-3.5-2.5-6-6.5-6 0 3.8 2.5 6 6.5 6z"/><path d="M12 11c0-3.2 2.3-5.8 6.5-5.8 0 3.6-2.5 5.8-6.5 5.8z"/></svg>
+        </div>
+        <div>
+          <h1>Gut Feeling</h1>
+          <p>30 plants a week, happy microbes</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="exportBtn" class="icon-btn" type="button" title="Export backup (JSON)" aria-label="Export backup as JSON">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        </button>
+        <button id="importBtn" class="icon-btn" type="button" title="Import backup (JSON)" aria-label="Import backup from JSON">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+        </button>
+        <input id="importFileInput" type="file" accept="application/json,.json" hidden />
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <button id="themeBtn" class="icon-btn" type="button" title="Toggle light / dark mode" aria-label="Toggle light or dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Week Selector -->
+    <nav class="week-bar" aria-label="Week navigation">
+      <button id="prevWeekBtn" class="icon-btn bordered" type="button" aria-label="Previous week" title="Previous week">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="week-info">
+        <div class="week-label">
+          <span id="weekTitle">Week</span>
+          <span id="currentWeekBadge" class="badge badge-emerald" style="display:none;">Current</span>
+        </div>
+        <div id="weekRange" class="week-dates"></div>
+      </div>
+      <button id="nextWeekBtn" class="icon-btn bordered" type="button" aria-label="Next week" title="Next week">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </nav>
+
+    <!-- Hero Goal Card -->
+    <section class="card" aria-labelledby="heroHeading">
+      <div class="hero-top">
+        <div>
+          <h2 id="heroHeading" class="card-title">Weekly Plant Variety</h2>
+          <p class="card-subtitle">Variety matters—any distinct plant counts once per week</p>
+        </div>
+        <div class="hero-count">
+          <span id="uniqueCount" class="hero-number">0</span>
+          <span class="hero-target">/ 30 plants</span>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progressBar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="progress-meta">
+        <span id="goalStatusText">30 more unique plants to reach 30</span>
+        <span id="progressPctText">0%</span>
+      </div>
+
+      <div id="celebrationBanner" class="celebration-banner" role="status" aria-live="polite">
+        <div>
+          <div class="celebration-title">30-Plant Weekly Goal Unlocked!</div>
+          <div class="celebration-sub" id="celebrationSub">Awesome microbiome diversity this week. Keep exploring new plants!</div>
+        </div>
+        <button id="replayCelebrationBtn" class="btn" type="button">Celebrate</button>
+      </div>
+    </section>
+
+    <!-- Category Breakdown Card -->
+    <section class="card" aria-labelledby="catHeading">
+      <div class="card-header">
+        <div>
+          <h2 id="catHeading" class="card-title">Category Breakdown</h2>
+          <p class="card-subtitle">Tap a category card to filter logged plants below (tap again to show all)</p>
+        </div>
+        <button id="clearFilterBtn" class="btn btn-ghost" type="button" style="display:none;">Clear filter</button>
+      </div>
+      <div id="categoryGrid" class="category-grid"></div>
+    </section>
+
+        <!-- Logged Plants This Week -->
+    <section class="card" aria-labelledby="loggedHeading">
+      <div class="plants-toolbar">
+        <div>
+          <h2 id="loggedHeading" class="card-title">Plants Logged This Week</h2>
+          <p id="loggedCountLabel" class="card-subtitle">0 unique plants</p>
+        </div>
+        <input id="plantSearchInput" class="search-box" type="search" placeholder="Filter logged plants..." aria-label="Filter logged plants" />
+      </div>
+      <div id="loggedChips" class="chips-wrap"></div>
+    </section>
+
+    <!-- Weekly Trend Over Time -->
+    <section class="card" aria-labelledby="trendHeading">
+      <div class="card-header">
+        <div>
+          <h2 id="trendHeading" class="card-title">Weekly Trend Over Time</h2>
+          <p class="card-subtitle">Unique plants across recent weeks · Tap a bar to inspect that week</p>
+        </div>
+        <span id="avgTrendBadge" class="badge badge-violet">Avg: 0 / wk</span>
+      </div>
+      <div class="chart-wrap">
+        <svg id="trendChart" class="trend-chart" viewBox="0 0 640 210" role="img" aria-label="Weekly unique plant count bar chart"></svg>
+      </div>
+      <div class="chart-legend">
+        <span><span class="dot" style="background:var(--border-strong);"></span>Under 30</span>
+        <span><span class="dot" style="background:var(--primary);"></span>30+ Goal Met</span>
+        <span>--- 30-plant target line</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Log Plant: floating action button + bottom sheet -->
+  <button id="fab" class="fab" type="button" aria-label="Log a plant" title="Log a plant">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+
+  <div id="sheetBackdrop" class="sheet-backdrop"></div>
+  <div id="logSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="logHeading" aria-hidden="true">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="card-header">
+      <div>
+        <h2 id="logHeading" class="card-title">Log a Plant</h2>
+        <p id="sheetSubtitle" class="card-subtitle">Pick from the list or add a custom plant</p>
+      </div>
+      <button id="closeSheetBtn" class="icon-btn" type="button" aria-label="Close" title="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="log-controls">
+      <button id="pickerTrigger" class="picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span id="pickerLabel">Select a plant to log...</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <button id="addSelectedBtn" class="btn btn-primary" type="button">+ Log Plant</button>
+    </div>
+
+    <div id="pickerPanel" class="picker-panel" hidden>
+      <div class="picker-head">
+        <input id="pickerSearch" type="search" placeholder="Search plants..." aria-label="Search plants" />
+        <button id="pickerCancelBtn" class="btn" type="button">Cancel</button>
+      </div>
+      <button id="pickerAddCustom" class="picker-add" type="button">+ Add custom plant</button>
+      <div id="pickerList" class="picker-list" role="listbox" aria-label="Plants"></div>
+      <div class="picker-foot" id="pickerFoot" hidden>
+        <button id="restoreDefaultsBtn" class="btn btn-ghost" type="button">Restore original plant list</button>
+      </div>
+    </div>
+
+    <div id="customPanel" class="custom-panel">
+      <div id="customPanelTitle" class="custom-title">Add a custom plant</div>
+      <div class="custom-grid">
+        <input id="customPlantName" type="text" placeholder="Plant name (e.g., Kohlrabi, Yuzu)" maxlength="60" />
+        <select id="customPlantCategory" aria-label="Plant category"></select>
+      </div>
+      <div class="custom-actions">
+        <button id="cancelCustomBtn" class="btn" type="button">Cancel</button>
+        <button id="saveCustomPlantBtn" class="btn btn-primary" type="button">Save & Log</button>
+      </div>
+    </div>
+
+    <div id="feedbackMsg" class="feedback-msg" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "plant30_tracker_v1";
+      const GOAL = 30;
+
+      const CATEGORIES = [
+        { id: "vegetables", label: "Vegetables", color: "#10b981" },
+        { id: "greens_herbs", label: "Greens & Herbs", color: "#84cc16" },
+        { id: "fruits", label: "Fruits", color: "#f43f5e" },
+        { id: "grains_legumes", label: "Grains & Legumes", color: "#f59e0b" },
+        { id: "nuts_seeds_spices", label: "Nuts, Seeds & Spices", color: "#8b5cf6" }
+      ];
+
+      const STARTER_PLANTS = [
+        // Vegetables
+        { name: "Broccoli", category: "vegetables" },
+        { name: "Carrot", category: "vegetables" },
+        { name: "Cauliflower", category: "vegetables" },
+        { name: "Bell Pepper", category: "vegetables" },
+        { name: "Zucchini", category: "vegetables" },
+        { name: "Eggplant", category: "vegetables" },
+        { name: "Tomato", category: "vegetables" },
+        { name: "Cucumber", category: "vegetables" },
+        { name: "Red Onion", category: "vegetables" },
+        { name: "Garlic", category: "vegetables" },
+        { name: "Leek", category: "vegetables" },
+        { name: "Beetroot", category: "vegetables" },
+        { name: "Sweet Potato", category: "vegetables" },
+        { name: "Butternut Squash", category: "vegetables" },
+        { name: "Brussels Sprouts", category: "vegetables" },
+        { name: "Red Cabbage", category: "vegetables" },
+        { name: "Asparagus", category: "vegetables" },
+        { name: "Celery", category: "vegetables" },
+        { name: "Radish", category: "vegetables" },
+        { name: "Fennel", category: "vegetables" },
+        // Greens & Herbs
+        { name: "Spinach", category: "greens_herbs" },
+        { name: "Kale", category: "greens_herbs" },
+        { name: "Arugula (Rocket)", category: "greens_herbs" },
+        { name: "Romaine Lettuce", category: "greens_herbs" },
+        { name: "Swiss Chard", category: "greens_herbs" },
+        { name: "Parsley", category: "greens_herbs" },
+        { name: "Cilantro (Coriander)", category: "greens_herbs" },
+        { name: "Basil", category: "greens_herbs" },
+        { name: "Mint", category: "greens_herbs" },
+        { name: "Rosemary", category: "greens_herbs" },
+        { name: "Thyme", category: "greens_herbs" },
+        { name: "Dill", category: "greens_herbs" },
+        // Fruits
+        { name: "Apple", category: "fruits" },
+        { name: "Banana", category: "fruits" },
+        { name: "Blueberries", category: "fruits" },
+        { name: "Strawberries", category: "fruits" },
+        { name: "Raspberries", category: "fruits" },
+        { name: "Orange", category: "fruits" },
+        { name: "Lemon", category: "fruits" },
+        { name: "Avocado", category: "fruits" },
+        { name: "Pear", category: "fruits" },
+        { name: "Kiwi", category: "fruits" },
+        { name: "Pomegranate", category: "fruits" },
+        { name: "Mango", category: "fruits" },
+        // Grains & Legumes
+        { name: "Oats", category: "grains_legumes" },
+        { name: "Brown Rice", category: "grains_legumes" },
+        { name: "Quinoa", category: "grains_legumes" },
+        { name: "Barley", category: "grains_legumes" },
+        { name: "Buckwheat", category: "grains_legumes" },
+        { name: "Rye", category: "grains_legumes" },
+        { name: "Lentils", category: "grains_legumes" },
+        { name: "Chickpeas", category: "grains_legumes" },
+        { name: "Black Beans", category: "grains_legumes" },
+        { name: "Kidney Beans", category: "grains_legumes" },
+        { name: "Edamame", category: "grains_legumes" },
+        { name: "Green Peas", category: "grains_legumes" },
+        // Nuts, Seeds & Spices
+        { name: "Walnuts", category: "nuts_seeds_spices" },
+        { name: "Almonds", category: "nuts_seeds_spices" },
+        { name: "Hazelnuts", category: "nuts_seeds_spices" },
+        { name: "Cashews", category: "nuts_seeds_spices" },
+        { name: "Chia Seeds", category: "nuts_seeds_spices" },
+        { name: "Flaxseeds", category: "nuts_seeds_spices" },
+        { name: "Pumpkin Seeds", category: "nuts_seeds_spices" },
+        { name: "Sunflower Seeds", category: "nuts_seeds_spices" },
+        { name: "Sesame Seeds", category: "nuts_seeds_spices" },
+        { name: "Turmeric", category: "nuts_seeds_spices" },
+        { name: "Ginger", category: "nuts_seeds_spices" },
+        { name: "Cinnamon", category: "nuts_seeds_spices" },
+        { name: "Cumin", category: "nuts_seeds_spices" },
+        { name: "Cacao / Dark Cocoa", category: "nuts_seeds_spices" }
+      ];
+
+      // ISO Week helpers (Monday = start of week)
+      function getMondayOfWeek(dateInput) {
+        const d = new Date(dateInput.getFullYear(), dateInput.getMonth(), dateInput.getDate());
+        const day = d.getDay(); // 0=Sun..6=Sat
+        const diff = day === 0 ? -6 : 1 - day;
+        d.setDate(d.getDate() + diff);
+        d.setHours(0, 0, 0, 0);
+        return d;
+      }
+
+      function addDays(date, days) {
+        const d = new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+        d.setHours(0, 0, 0, 0);
+        return d;
+      }
+
+      function formatWeekKey(mondayDate) {
+        const y = mondayDate.getFullYear();
+        const m = String(mondayDate.getMonth() + 1).padStart(2, "0");
+        const day = String(mondayDate.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function parseWeekKey(weekKey) {
+        const [y, m, d] = weekKey.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function getISOWeekNumber(mondayDate) {
+        const target = new Date(mondayDate.valueOf());
+        const dayNr = (mondayDate.getDay() + 6) % 7;
+        target.setDate(target.getDate() - dayNr + 3);
+        const firstThursday = target.valueOf();
+        target.setMonth(0, 1);
+        if (target.getDay() !== 4) {
+          target.setMonth(0, 1 + ((4 - target.getDay()) + 7) % 7);
+        }
+        return 1 + Math.ceil((firstThursday - target) / 604800000);
+      }
+
+      function formatShortDate(d) {
+        return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      }
+
+      function formatWeekLabel(weekKey) {
+        const mon = parseWeekKey(weekKey);
+        const sun = addDays(mon, 6);
+        const isoWeek = getISOWeekNumber(mon);
+        return {
+          title: `Week ${isoWeek}`,
+          range: `${formatShortDate(mon)} – ${formatShortDate(sun)} ${sun.getFullYear()}`
+        };
+      }
+
+      function normalizeName(name) {
+        return name.trim().replace(/\s+/g, " ");
+      }
+
+      function loadDefaultState() {
+        return {
+          customPlants: [],
+          weeks: {},
+          celebratedWeeks: {},
+          overrides: {}
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return loadDefaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            customPlants: Array.isArray(parsed.customPlants) ? parsed.customPlants : [],
+            overrides: parsed.overrides && typeof parsed.overrides === "object" ? parsed.overrides : {},
+            weeks: parsed.weeks && typeof parsed.weeks === "object" ? parsed.weeks : {},
+            celebratedWeeks: parsed.celebratedWeeks && typeof parsed.celebratedWeeks === "object" ? parsed.celebratedWeeks : {}
+          };
+        } catch {
+          return loadDefaultState();
+        }
+      }
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      const currentWeekKey = formatWeekKey(getMondayOfWeek(new Date()));
+      let state = loadState();
+      let activeWeekKey = currentWeekKey;
+      let activeCategoryFilter = null;
+      let selectedPlant = null;   // plant chosen in the picker, waiting to be logged
+      let editingKey = null;      // catalog key of the plant being edited (null = adding a new one)
+
+      // DOM elements
+      const weekTitleEl = document.getElementById("weekTitle");
+      const weekRangeEl = document.getElementById("weekRange");
+      const currentWeekBadgeEl = document.getElementById("currentWeekBadge");
+      const uniqueCountEl = document.getElementById("uniqueCount");
+      const progressBarEl = document.getElementById("progressBar");
+      const progressFillEl = document.getElementById("progressFill");
+      const goalStatusTextEl = document.getElementById("goalStatusText");
+      const progressPctTextEl = document.getElementById("progressPctText");
+      const celebrationBannerEl = document.getElementById("celebrationBanner");
+      const celebrationSubEl = document.getElementById("celebrationSub");
+      const categoryGridEl = document.getElementById("categoryGrid");
+      const clearFilterBtn = document.getElementById("clearFilterBtn");
+      const pickerTriggerEl = document.getElementById("pickerTrigger");
+      const pickerLabelEl = document.getElementById("pickerLabel");
+      const pickerPanelEl = document.getElementById("pickerPanel");
+      const pickerSearchEl = document.getElementById("pickerSearch");
+      const pickerListEl = document.getElementById("pickerList");
+      const pickerFootEl = document.getElementById("pickerFoot");
+      const customPanelTitleEl = document.getElementById("customPanelTitle");
+      const addSelectedBtn = document.getElementById("addSelectedBtn");
+      const customPanelEl = document.getElementById("customPanel");
+      const customPlantNameEl = document.getElementById("customPlantName");
+      const customPlantCategoryEl = document.getElementById("customPlantCategory");
+      const saveCustomPlantBtn = document.getElementById("saveCustomPlantBtn");
+      const feedbackMsgEl = document.getElementById("feedbackMsg");
+      const loggedChipsEl = document.getElementById("loggedChips");
+      const loggedCountLabelEl = document.getElementById("loggedCountLabel");
+      const plantSearchInputEl = document.getElementById("plantSearchInput");
+      const trendChartEl = document.getElementById("trendChart");
+      const avgTrendBadgeEl = document.getElementById("avgTrendBadge");
+      const confettiLayerEl = document.getElementById("confettiLayer");
+      const toastEl = document.getElementById("toast");
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      function setFeedback(msg, isWarn = false) {
+        feedbackMsgEl.textContent = msg;
+        feedbackMsgEl.classList.toggle("warn", isWarn);
+      }
+
+      function getAllCatalogPlants() {
+        // Starter plants can be edited (state.overrides[key] = {name, category}) or deleted (= null).
+        const map = new Map();
+        for (const p of STARTER_PLANTS) {
+          const origKey = p.name.toLowerCase();
+          const ov = state.overrides[origKey];
+          if (ov === null) continue;
+          const eff = ov ? { name: ov.name, category: ov.category } : { name: p.name, category: p.category };
+          map.set(eff.name.toLowerCase(), { ...eff, isCustom: false, origKey });
+        }
+        for (const p of state.customPlants) {
+          const origKey = p.name.toLowerCase();
+          map.set(origKey, { ...p, isCustom: true, origKey });
+        }
+        return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      function getCategoryMeta(catId) {
+        return CATEGORIES.find((c) => c.id === catId) || CATEGORIES[0];
+      }
+
+      function getWeekEntries(weekKey = activeWeekKey) {
+        const list = state.weeks[weekKey];
+        return Array.isArray(list) ? list : [];
+      }
+
+      function getUniqueWeekPlants(weekKey = activeWeekKey) {
+        const entries = getWeekEntries(weekKey);
+        const seen = new Set();
+        const unique = [];
+        for (const item of entries) {
+          const key = item.name.toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            unique.push({
+              name: item.name,
+              category: item.category || "vegetables"
+            });
+          }
+        }
+        return unique;
+      }
+
+      function triggerCelebration() {
+        const colors = ["#10b981", "#84cc16", "#38bdf8", "#8b5cf6", "#f59e0b", "#f43f5e"];
+        confettiLayerEl.innerHTML = "";
+        const count = 46;
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement("span");
+          piece.className = "confetti-piece";
+          const left = Math.random() * 100;
+          const drift = (Math.random() - 0.5) * 220;
+          const spin = (Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 540);
+          const dur = 1.4 + Math.random() * 1.1;
+          const delay = Math.random() * 0.25;
+          piece.style.left = `${left}%`;
+          piece.style.background = colors[i % colors.length];
+          piece.style.setProperty("--drift", `${drift}px`);
+          piece.style.setProperty("--spin", `${spin}deg`);
+          piece.style.setProperty("--dur", `${dur}s`);
+          piece.style.animationDelay = `${delay}s`;
+          confettiLayerEl.appendChild(piece);
+        }
+        setTimeout(() => {
+          confettiLayerEl.innerHTML = "";
+        }, 2800);
+      }
+
+      function logPlantToActiveWeek(rawName, categoryId) {
+        const cleanName = normalizeName(rawName);
+        if (!cleanName) {
+          setFeedback("Please enter a plant name.", true);
+          return false;
+        }
+        const weekList = getWeekEntries(activeWeekKey).slice();
+        const exists = weekList.some((p) => p.name.toLowerCase() === cleanName.toLowerCase());
+        if (exists) {
+          setFeedback(`"${cleanName}" is already counted this week (variety counts once per week).`, true);
+          return false;
+        }
+
+        const prevCount = getUniqueWeekPlants(activeWeekKey).length;
+        weekList.push({ name: cleanName, category: categoryId || "vegetables" });
+        state.weeks[activeWeekKey] = weekList;
+
+        const newCount = getUniqueWeekPlants(activeWeekKey).length;
+        if (prevCount < GOAL && newCount >= GOAL) {
+          state.celebratedWeeks[activeWeekKey] = true;
+          saveState();
+          renderAll();
+          triggerCelebration();
+          showToast("30 plants reached! Microbiome goal unlocked!");
+        } else {
+          saveState();
+          renderAll();
+          setFeedback(`Added "${cleanName}" (${newCount}/${GOAL} unique plants this week).`, false);
+        }
+        return true;
+      }
+
+      function removePlantFromActiveWeek(plantName) {
+        const weekList = getWeekEntries(activeWeekKey).filter(
+          (p) => p.name.toLowerCase() !== plantName.toLowerCase()
+        );
+        state.weeks[activeWeekKey] = weekList;
+        saveState();
+        renderAll();
+        showToast(`Removed "${plantName}" from this week`);
+      }
+
+      function populateCategorySelect() {
+        customPlantCategoryEl.innerHTML = "";
+        for (const cat of CATEGORIES) {
+          const opt = document.createElement("option");
+          opt.value = cat.id;
+          opt.textContent = cat.label;
+          customPlantCategoryEl.appendChild(opt);
+        }
+      }
+
+      function populatePlantDropdown() {
+        pickerLabelEl.textContent = selectedPlant ? selectedPlant.name : "Select a plant to log...";
+        pickerTriggerEl.classList.toggle("has-value", !!selectedPlant);
+        pickerFootEl.hidden = Object.keys(state.overrides).length === 0;
+        if (!pickerPanelEl.hidden) renderPickerList();
+      }
+
+      function openPicker() {
+        closeCustomPanel();
+        pickerPanelEl.hidden = false;
+        pickerTriggerEl.classList.add("open");
+        pickerTriggerEl.setAttribute("aria-expanded", "true");
+        renderPickerList();
+      }
+
+      function closePicker() {
+        pickerPanelEl.hidden = true;
+        pickerSearchEl.value = "";
+        pickerTriggerEl.classList.remove("open");
+        pickerTriggerEl.setAttribute("aria-expanded", "false");
+      }
+
+      function renderPickerList() {
+        const q = pickerSearchEl.value.trim().toLowerCase();
+        const logged = new Set(getUniqueWeekPlants(activeWeekKey).map((p) => p.name.toLowerCase()));
+        const plants = getAllCatalogPlants().filter((p) => !q || p.name.toLowerCase().includes(q));
+        pickerListEl.innerHTML = "";
+
+        if (!plants.length) {
+          const empty = document.createElement("div");
+          empty.className = "picker-empty";
+          empty.textContent = "No matching plants. Use \"Add custom plant\" above.";
+          pickerListEl.appendChild(empty);
+          return;
+        }
+
+        for (const cat of CATEGORIES) {
+          const group = plants.filter((p) => p.category === cat.id);
+          if (!group.length) continue;
+          const head = document.createElement("div");
+          head.className = "picker-group";
+          head.innerHTML = `<span class="dot" style="background:${cat.color};"></span>${escapeHtml(cat.label)}`;
+          pickerListEl.appendChild(head);
+
+          for (const p of group) {
+            const isLogged = logged.has(p.name.toLowerCase());
+            const row = document.createElement("div");
+            row.className = "picker-row" + (isLogged ? " is-logged" : "");
+            row.setAttribute("role", "option");
+            row.innerHTML = `
+              <button type="button" class="picker-pick"${isLogged ? " disabled" : ""}>
+                <span>${escapeHtml(p.name)}</span>${isLogged ? '<span class="picker-logged">✓ logged</span>' : ""}
+              </button>
+              <button type="button" class="icon-btn sm" data-act="edit" aria-label="Edit ${escapeHtml(p.name)}" title="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+              <button type="button" class="icon-btn sm danger" data-act="delete" aria-label="Delete ${escapeHtml(p.name)}" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+            `;
+            row.querySelector(".picker-pick").addEventListener("click", () => {
+              selectedPlant = { name: p.name, category: p.category };
+              closePicker();
+              populatePlantDropdown();
+              setFeedback("");
+            });
+            row.querySelector('[data-act="edit"]').addEventListener("click", () => openCustomPanel(p));
+            row.querySelector('[data-act="delete"]').addEventListener("click", () => deleteCatalogPlant(p));
+            pickerListEl.appendChild(row);
+          }
+        }
+      }
+
+      function openCustomPanel(plant) {
+        closePicker();
+        editingKey = plant ? plant.origKey : null;
+        customPanelTitleEl.textContent = plant ? `Edit "${plant.name}"` : "Add a custom plant";
+        customPlantNameEl.value = plant ? plant.name : "";
+        customPlantCategoryEl.value = plant ? plant.category : CATEGORIES[0].id;
+        saveCustomPlantBtn.textContent = plant ? "Save changes" : "Save & Log";
+        customPanelEl.classList.add("open");
+        setFeedback("");
+        customPlantNameEl.focus();
+      }
+
+      function closeCustomPanel() {
+        customPanelEl.classList.remove("open");
+        customPlantNameEl.value = "";
+        editingKey = null;
+      }
+
+      function deleteCatalogPlant(p) {
+        if (!confirm(`Delete "${p.name}" from the plant list? Plants you already logged stay in your history.`)) return;
+        if (p.isCustom) {
+          state.customPlants = state.customPlants.filter((c) => c.name.toLowerCase() !== p.origKey);
+        } else {
+          state.overrides[p.origKey] = null;
+        }
+        if (selectedPlant && selectedPlant.name.toLowerCase() === p.name.toLowerCase()) selectedPlant = null;
+        saveState();
+        renderAll();
+        showToast(`Deleted "${p.name}" from the list`);
+      }
+
+      function renderWeekHeader() {
+        const info = formatWeekLabel(activeWeekKey);
+        weekTitleEl.textContent = info.title;
+        weekRangeEl.textContent = info.range;
+        const isCurrent = activeWeekKey === currentWeekKey;
+        currentWeekBadgeEl.style.display = isCurrent ? "inline-flex" : "none";
+      }
+
+      function renderHero(uniquePlants) {
+        const count = uniquePlants.length;
+        const pct = Math.min(100, Math.round((count / GOAL) * 100));
+        uniqueCountEl.textContent = String(count);
+        progressFillEl.style.width = `${pct}%`;
+        progressBarEl.setAttribute("aria-valuenow", String(Math.min(GOAL, count)));
+        progressPctTextEl.textContent = `${pct}% of 30`;
+
+        if (count >= GOAL) {
+          const bonus = count - GOAL;
+          goalStatusTextEl.textContent = bonus > 0
+            ? `Goal met! +${bonus} extra unique plant${bonus === 1 ? "" : "s"} beyond 30`
+            : "Goal met! You hit 30 unique plants this week";
+          celebrationBannerEl.classList.add("active");
+          celebrationSubEl.textContent = `You've logged ${count} distinct plants in ${formatWeekLabel(activeWeekKey).title}.`;
+        } else {
+          const rem = GOAL - count;
+          goalStatusTextEl.textContent = `${rem} more unique plant${rem === 1 ? "" : "s"} to reach 30`;
+          celebrationBannerEl.classList.remove("active");
+        }
+      }
+
+      function renderCategoryBreakdown(uniquePlants) {
+        const countsByCat = {};
+        for (const cat of CATEGORIES) countsByCat[cat.id] = 0;
+        for (const p of uniquePlants) {
+          const cid = countsByCat[p.category] !== undefined ? p.category : "vegetables";
+          countsByCat[cid] += 1;
+        }
+
+        const total = Math.max(1, uniquePlants.length);
+        clearFilterBtn.style.display = activeCategoryFilter ? "inline-flex" : "none";
+        categoryGridEl.innerHTML = "";
+
+        for (const cat of CATEGORIES) {
+          const c = countsByCat[cat.id];
+          const sharePct = Math.round((c / total) * 100);
+          const isSelected = activeCategoryFilter === cat.id;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `cat-item${isSelected ? " selected" : ""}`;
+          btn.innerHTML = `
+            <div class="cat-top">
+              <span class="cat-name-wrap">
+                <span class="dot" style="background:${cat.color};"></span>
+                <span>${escapeHtml(cat.label)}</span>
+              </span>
+              <span>${c} <span style="color:var(--text-muted); font-weight:500;">(${sharePct}%)</span></span>
+            </div>
+            <div class="cat-bar">
+              <div class="cat-bar-fill" style="width:${sharePct}%; background:${cat.color};"></div>
+            </div>
+          `;
+          btn.addEventListener("click", () => {
+            activeCategoryFilter = activeCategoryFilter === cat.id ? null : cat.id;
+            renderLoggedPlants(uniquePlants);
+            renderCategoryBreakdown(uniquePlants);
+          });
+          categoryGridEl.appendChild(btn);
+        }
+      }
+
+      function renderLoggedPlants(uniquePlants) {
+        const query = plantSearchInputEl.value.trim().toLowerCase();
+        const filtered = uniquePlants.filter((p) => {
+          const matchesCat = !activeCategoryFilter || p.category === activeCategoryFilter;
+          const matchesQuery = !query || p.name.toLowerCase().includes(query);
+          return matchesCat && matchesQuery;
+        });
+
+        const filterNote = activeCategoryFilter
+          ? ` in ${getCategoryMeta(activeCategoryFilter).label}`
+          : "";
+        loggedCountLabelEl.textContent = `${filtered.length} shown · ${uniquePlants.length} unique total${filterNote}`;
+
+        loggedChipsEl.innerHTML = "";
+        if (!filtered.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = uniquePlants.length === 0
+            ? "No plants logged for this week yet. Pick one above to start your count."
+            : "No logged plants match your current filter.";
+          loggedChipsEl.appendChild(empty);
+          return;
+        }
+
+        for (const p of filtered) {
+          const meta = getCategoryMeta(p.category);
+          const chip = document.createElement("span");
+          chip.className = "plant-chip";
+          chip.innerHTML = `
+            <span class="dot" style="background:${meta.color};"></span>
+            <span>${escapeHtml(p.name)}</span>
+            <button type="button" aria-label="Remove ${escapeHtml(p.name)}" title="Remove">×</button>
+          `;
+          chip.querySelector("button").addEventListener("click", () => removePlantFromActiveWeek(p.name));
+          loggedChipsEl.appendChild(chip);
+        }
+      }
+
+      function renderTrendChart() {
+        const numWeeks = 8;
+        const activeMon = parseWeekKey(activeWeekKey);
+        const weeksSeries = [];
+
+        for (let i = numWeeks - 1; i >= 0; i--) {
+          const mon = addDays(activeMon, -7 * i);
+          const wkKey = formatWeekKey(mon);
+          const count = getUniqueWeekPlants(wkKey).length;
+          weeksSeries.push({ wkKey, label: `W${getISOWeekNumber(mon)}`, count });
+        }
+
+        const avg = (weeksSeries.reduce((acc, w) => acc + w.count, 0) / weeksSeries.length).toFixed(1);
+        avgTrendBadgeEl.textContent = `8-wk Avg: ${avg} / wk`;
+
+        const svgW = 640, svgH = 210;
+        const padL = 38, padR = 16, padT = 18, padB = 34;
+        const plotW = svgW - padL - padR;
+        const plotH = svgH - padT - padB;
+
+        const maxVal = Math.max(35, ...weeksSeries.map((w) => w.count + 4));
+        const yForVal = (v) => padT + plotH - (Math.min(maxVal, v) / maxVal) * plotH;
+        const goalY = yForVal(GOAL);
+
+        const slotW = plotW / weeksSeries.length;
+        const barW = Math.min(44, slotW * 0.56);
+
+        let svgContent = `
+          <line class="ch-axis" x1="${padL}" y1="${padT + plotH}" x2="${svgW - padR}" y2="${padT + plotH}" />
+          <text class="ch-tick" x="${padL - 8}" y="${padT + plotH + 4}" text-anchor="end">0</text>
+          <line class="ch-goal" x1="${padL}" y1="${goalY}" x2="${svgW - padR}" y2="${goalY}" />
+          <text class="ch-tick-goal" x="${padL - 8}" y="${goalY + 4}" text-anchor="end">30</text>
+        `;
+
+        weeksSeries.forEach((w, idx) => {
+          const xCenter = padL + slotW * idx + slotW / 2;
+          const xBar = xCenter - barW / 2;
+          const yBar = yForVal(w.count);
+          const hBar = Math.max(2, padT + plotH - yBar);
+          const metGoal = w.count >= GOAL;
+          const isSelected = w.wkKey === activeWeekKey;
+
+          svgContent += `
+            <g style="cursor:pointer;" data-week="${w.wkKey}">
+              <rect class="${metGoal ? "ch-bar-met" : "ch-bar"}" x="${xBar}" y="${yBar}" width="${barW}" height="${hBar}" rx="6" opacity="${isSelected ? "1" : "0.8"}">
+                <title>${w.label} (${w.wkKey}): ${w.count} unique plants</title>
+              </rect>
+              ${isSelected ? `<rect class="ch-sel" x="${xBar - 2}" y="${yBar - 2}" width="${barW + 4}" height="${hBar + 4}" rx="7" />` : ""}
+              <text class="ch-val" x="${xCenter}" y="${yBar - 6}" text-anchor="middle">${w.count}</text>
+              <text class="${isSelected ? "ch-lbl-sel" : "ch-lbl"}" x="${xCenter}" y="${svgH - 12}" text-anchor="middle">${w.label}</text>
+            </g>
+          `;
+        });
+
+        trendChartEl.innerHTML = svgContent;
+        trendChartEl.querySelectorAll("g[data-week]").forEach((g) => {
+          g.addEventListener("click", () => {
+            activeWeekKey = g.getAttribute("data-week");
+            activeCategoryFilter = null;
+            setFeedback("");
+            renderAll();
+          });
+        });
+      }
+
+      
+function renderAll() {
+        const uniquePlants = getUniqueWeekPlants(activeWeekKey);
+        renderWeekHeader();
+        renderHero(uniquePlants);
+        renderCategoryBreakdown(uniquePlants);
+        renderLoggedPlants(uniquePlants);
+        populatePlantDropdown();
+        renderTrendChart();
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Event listeners
+      document.getElementById("prevWeekBtn").addEventListener("click", () => {
+        activeWeekKey = formatWeekKey(addDays(parseWeekKey(activeWeekKey), -7));
+        activeCategoryFilter = null;
+        setFeedback("");
+        renderAll();
+      });
+
+      document.getElementById("nextWeekBtn").addEventListener("click", () => {
+        activeWeekKey = formatWeekKey(addDays(parseWeekKey(activeWeekKey), 7));
+        activeCategoryFilter = null;
+        setFeedback("");
+        renderAll();
+      });
+
+      clearFilterBtn.addEventListener("click", () => {
+        activeCategoryFilter = null;
+        const uniquePlants = getUniqueWeekPlants(activeWeekKey);
+        renderLoggedPlants(uniquePlants);
+        renderCategoryBreakdown(uniquePlants);
+      });
+
+      plantSearchInputEl.addEventListener("input", () => {
+        renderLoggedPlants(getUniqueWeekPlants(activeWeekKey));
+      });
+
+      pickerTriggerEl.addEventListener("click", () => {
+        if (pickerPanelEl.hidden) openPicker(); else closePicker();
+      });
+      document.getElementById("pickerCancelBtn").addEventListener("click", closePicker);
+      pickerSearchEl.addEventListener("input", renderPickerList);
+      document.getElementById("pickerAddCustom").addEventListener("click", () => openCustomPanel(null));
+      document.getElementById("cancelCustomBtn").addEventListener("click", closeCustomPanel);
+      document.getElementById("restoreDefaultsBtn").addEventListener("click", () => {
+        if (!confirm("Restore the original plant list? Your custom plants are kept.")) return;
+        state.overrides = {};
+        saveState();
+        renderAll();
+        showToast("Original plant list restored");
+      });
+
+      addSelectedBtn.addEventListener("click", () => {
+        if (!selectedPlant) {
+          setFeedback("Choose a plant first.", true);
+          return;
+        }
+        const plant = selectedPlant;
+        selectedPlant = null;
+        logPlantToActiveWeek(plant.name, plant.category);
+      });
+
+      saveCustomPlantBtn.addEventListener("click", () => {
+        const cleanName = normalizeName(customPlantNameEl.value);
+        const catId = customPlantCategoryEl.value;
+        if (!cleanName) {
+          setFeedback("Type a plant name first.", true);
+          customPlantNameEl.focus();
+          return;
+        }
+
+        const all = getAllCatalogPlants();
+        const clash = all.find((p) => p.name.toLowerCase() === cleanName.toLowerCase() && p.origKey !== editingKey);
+
+        if (editingKey === null) {
+          // Add mode: save to the list (unless it already exists), then log it
+          if (!clash) {
+            state.customPlants.push({ name: cleanName, category: catId });
+            saveState();
+          }
+          closeCustomPanel();
+          logPlantToActiveWeek(cleanName, catId);
+          return;
+        }
+
+        // Edit mode
+        if (clash) {
+          setFeedback(`"${cleanName}" is already in the list.`, true);
+          return;
+        }
+        const current = all.find((p) => p.origKey === editingKey);
+        if (current.isCustom) {
+          const idx = state.customPlants.findIndex((c) => c.name.toLowerCase() === editingKey);
+          if (idx !== -1) state.customPlants[idx] = { name: cleanName, category: catId };
+        } else {
+          state.overrides[editingKey] = { name: cleanName, category: catId };
+        }
+        if (selectedPlant && selectedPlant.name.toLowerCase() === current.name.toLowerCase()) {
+          selectedPlant = { name: cleanName, category: catId };
+        }
+        saveState();
+        closeCustomPanel();
+        renderAll();
+        setFeedback(`Updated "${cleanName}".`);
+      });
+
+      customPlantNameEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          saveCustomPlantBtn.click();
+        }
+      });
+
+      document.getElementById("replayCelebrationBtn").addEventListener("click", () => {
+        triggerCelebration();
+      });
+
+      // Export / Import JSON backup
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `plant-30-tracker-backup-${currentWeekKey}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Backup exported as JSON");
+      });
+
+      const importFileInput = document.getElementById("importFileInput");
+      document.getElementById("importBtn").addEventListener("click", () => {
+        importFileInput.click();
+      });
+
+      importFileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || "{}"));
+            if (!data || typeof data !== "object" || typeof data.weeks !== "object") {
+              showToast("Invalid backup file format");
+              return;
+            }
+            state = {
+              customPlants: Array.isArray(data.customPlants) ? data.customPlants : [],
+              overrides: data.overrides && typeof data.overrides === "object" ? data.overrides : {},
+              weeks: data.weeks,
+              celebratedWeeks: data.celebratedWeeks && typeof data.celebratedWeeks === "object" ? data.celebratedWeeks : {}
+            };
+            saveState();
+            renderAll();
+            showToast("Backup restored successfully");
+          } catch {
+            showToast("Could not parse JSON file");
+          }
+          importFileInput.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      // Log-a-plant bottom sheet (opened by the floating action button)
+      const fabEl = document.getElementById("fab");
+      const sheetEl = document.getElementById("logSheet");
+      const sheetBackdropEl = document.getElementById("sheetBackdrop");
+      const sheetSubtitleEl = document.getElementById("sheetSubtitle");
+
+      function openSheet() {
+        sheetSubtitleEl.textContent = `Adding to ${formatWeekLabel(activeWeekKey).title} · pick from the list or add your own`;
+        setFeedback("");
+        document.body.classList.add("sheet-open");
+        sheetEl.setAttribute("aria-hidden", "false");
+        setTimeout(() => pickerTriggerEl.focus(), 120);
+      }
+
+      function closeSheet() {
+        document.body.classList.remove("sheet-open");
+        sheetEl.setAttribute("aria-hidden", "true");
+        closePicker();
+        closeCustomPanel();
+        fabEl.focus({ preventScroll: true });
+      }
+
+      fabEl.addEventListener("click", openSheet);
+      sheetBackdropEl.addEventListener("click", closeSheet);
+      document.getElementById("closeSheetBtn").addEventListener("click", closeSheet);
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape" || !document.body.classList.contains("sheet-open")) return;
+        if (!pickerPanelEl.hidden) closePicker();
+        else if (customPanelEl.classList.contains("open")) closeCustomPanel();
+        else closeSheet();
+      });
+
+      // Theme toggle (persisted; defaults to system preference)
+      const themeBtn = document.getElementById("themeBtn");
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("plant30_theme", next); } catch {}
+        const tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute("content", next === "dark" ? "#0c0e0d" : "#fafaf9");
+      });
+
+      // PWA: offline support + ask the browser not to evict saved data
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+      }
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+      // Init
+      populateCategorySelect();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
